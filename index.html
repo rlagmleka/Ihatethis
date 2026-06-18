@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>동아리 프로젝트 관리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Club Project Dashboard</p>
+        <h1>동아리 프로젝트 관리</h1>
+      </div>
+
+      <button id="darkModeButton" class="icon-button" type="button" aria-label="다크모드 전환" title="다크모드 전환">
+        <span id="darkModeIcon">☾</span>
+      </button>
+    </header>
+
+    <main class="dashboard">
+      <section class="summary">
+        <div class="summary-item">
+          <span class="summary-label">전체 프로젝트</span>
+          <strong id="totalCount">0개</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">평균 진행률</span>
+          <strong id="averageProgress">0%</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">완성 프로젝트</span>
+          <strong id="doneCount">0개</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="projectForm" class="project-form">
+          <h2>프로젝트 등록</h2>
+
+          <label for="projectName">프로젝트 이름</label>
+          <input id="projectName" type="text" placeholder="예: 학교 축제 안내 웹사이트" required>
+
+          <label for="projectDescription">설명</label>
+          <textarea id="projectDescription" rows="4" placeholder="프로젝트 목표와 필요한 기능을 적어보세요." required></textarea>
+
+          <div class="form-grid">
+            <div>
+              <label for="difficulty">난이도</label>
+              <select id="difficulty" required>
+                <option value="쉬움">쉬움</option>
+                <option value="보통">보통</option>
+                <option value="어려움">어려움</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="duration">예상 기간</label>
+              <input id="duration" type="text" placeholder="예: 2주" required>
+            </div>
+          </div>
+
+          <label for="status">상태</label>
+          <select id="status" required>
+            <option value="아이디어">아이디어</option>
+            <option value="개발 중">개발 중</option>
+            <option value="완성">완성</option>
+          </select>
+
+          <label for="progress">진행률 <span id="progressValue">50%</span></label>
+          <input id="progress" type="range" min="0" max="100" value="50">
+
+          <button class="primary-button" type="submit">등록</button>
+        </form>
+
+        <section class="project-area">
+          <div class="project-tools">
+            <div>
+              <h2>프로젝트 목록</h2>
+              <p id="resultText">등록된 프로젝트가 없습니다.</p>
+            </div>
+
+            <label class="search-box" for="searchInput">
+              <span>검색</span>
+              <input id="searchInput" type="search" placeholder="이름 또는 설명 검색">
+            </label>
+          </div>
+
+          <div id="projectList" class="project-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
